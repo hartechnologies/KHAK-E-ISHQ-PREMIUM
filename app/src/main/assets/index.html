@@ -1,65 +1,77 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171513"><title>خاکِ عشق — KHAK-E-ISHQ PREMIUM</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17130f"><title>خاکِ عشق | H.A.R. Technologies</title>
 <style>
-:root{--bg:#f7f1e6;--panel:#fffaf1;--ink:#29231d;--muted:#827565;--gold:#a87928;--line:#e6dac7;--reader:27px}
-[data-theme="dark"]{--bg:#151412;--panel:#211f1b;--ink:#f0e7d8;--muted:#b5a994;--gold:#d8ad59;--line:#39342c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;transition:.2s}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font:700 14px system-ui;color:var(--gold);direction:ltr;text-align:left}.brand small{display:block;color:var(--muted);font-weight:500}
-button,input{font:inherit}button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer}
-main{max-width:780px;margin:auto;padding:18px 15px 100px}.hero{background:linear-gradient(145deg,#27211a,#49371e);color:#f7e8c8;border:1px solid #82612e;border-radius:22px;padding:28px 20px;text-align:center;margin:12px 0 18px;box-shadow:0 12px 35px #0002}
-.hero .mark{font:700 12px system-ui;letter-spacing:2px;color:#d9b86e;direction:ltr}.hero h1{font-size:42px;margin:14px 0 8px}.hero p{color:#e4d3b1;margin:0 0 15px}.hero .author{font-size:14px;color:#d9b86e}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions button.primary{background:var(--gold);color:#fff;border-color:var(--gold)}
-.search{width:100%;padding:13px 15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;margin:10px 0 14px;outline:none}
-.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 18px}.progress span{display:block;height:100%;background:var(--gold);width:0}
-.section-title{font:700 13px system-ui;color:var(--muted);margin:18px 3px 10px;letter-spacing:.4px}
-.chapter-list{display:grid;gap:8px}.chapter{display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;padding:14px 15px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.chapter b{font-size:17px;font-weight:600}.chapter small{color:var(--muted);font:12px system-ui;direction:ltr}
-.reader{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:14px}.reader h2{text-align:center;color:var(--gold);font-size:25px;margin:5px 0 20px}.reader-body{font-size:var(--reader);line-height:2.05;white-space:pre-wrap;text-align:justify;overflow-wrap:anywhere}.reader-controls{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}.reader-controls button{min-width:42px}.reader-footer{display:flex;justify-content:space-between;gap:8px;margin-top:22px}.reader-footer button{flex:1}
-footer{text-align:center;color:var(--muted);font:11px system-ui;margin:26px 0}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29231d;color:#fff;padding:10px 15px;border-radius:12px;display:none;font:13px system-ui;z-index:10}
-@media(min-width:650px){main{padding-top:26px}.hero{padding:38px}.reader{padding:30px}}
+:root{--bg:#17130f;--surface:#211b16;--surface2:#2b231c;--line:#413329;--text:#f4eadb;--muted:#b7a58f;--gold:#d7a65b;--orange:#e77c45;--reading:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;min-height:100vh}
+button,input{font:inherit}button{color:inherit;cursor:pointer}header{height:62px;position:sticky;top:0;z-index:8;background:#17130ff2;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff0c;direction:ltr}
+.brand{font:700 12px system-ui;letter-spacing:1.6px;color:var(--gold)}.brand small{display:block;font-size:9px;color:#9e8d79;letter-spacing:1px;margin-top:3px}
+.header-actions{display:flex;gap:8px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface);font:17px system-ui}
+main{max-width:720px;margin:auto;padding:15px 16px 105px}.top-tabs{display:flex;gap:8px;margin:6px 0 17px;direction:ltr}.top-tabs button{flex:1;border:1px solid #65503d;background:transparent;color:#d5c5b1;border-radius:24px;padding:10px;font:12px system-ui}.top-tabs button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:22px;min-height:235px;padding:22px 20px;margin-bottom:22px;background:linear-gradient(90deg,#17120e 0%,#21170fdd 45%,#17120e66 100%),radial-gradient(ellipse at 75% 45%,#8a6337 0%,#4b3421 35%,#211811 75%);border:1px solid #80603c;box-shadow:0 16px 35px #0005}
+.hero:after{content:"";position:absolute;right:-28px;top:-22px;width:230px;height:280px;opacity:.32;background:repeating-linear-gradient(105deg,transparent 0 8px,#d8b77b 9px 10px,transparent 11px 18px);transform:rotate(-10deg);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-content{position:relative;z-index:1;max-width:78%}.eyebrow{font:700 10px system-ui;letter-spacing:2px;color:var(--gold);direction:ltr;text-align:left}.hero h1{font-size:36px;line-height:1.5;margin:9px 0 2px;color:#fff0d9}.hero p{font-size:13px;color:#d5c2a8;margin:0 0 13px}.author{font-size:12px;color:#d6ad70;margin-bottom:16px}.primary{border:0;background:linear-gradient(135deg,#ed8a4c,#d95e35);color:#fff;border-radius:22px;padding:10px 17px;font:600 12px system-ui;box-shadow:0 5px 14px #d66b3a33}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head button{background:none;border:0;color:var(--gold);font:12px system-ui}
+.resume{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:19px}.book-mark{width:46px;height:54px;border-radius:8px;background:linear-gradient(135deg,#6b4928,#2b1d14);border:1px solid #987345;display:grid;place-items:center;font-size:23px;color:#e8c58a;flex-shrink:0}.resume-info{flex:1;min-width:0}.resume-info b{display:block;font-size:14px}.resume-info small{color:var(--muted);font-size:11px}.resume button{border:0;background:transparent;color:var(--gold);font-size:20px}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chapter-card{min-height:105px;text-align:right;background:linear-gradient(145deg,#2b231c,#201a15);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between}.chapter-card .num{font:11px system-ui;color:var(--gold);direction:ltr;text-align:left}.chapter-card b{font-size:15px;line-height:1.6;font-weight:600}.chapter-card small{font:10px system-ui;color:var(--muted)}
+.search{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--text);outline:none;margin:5px 0 13px;direction:rtl}
+.chapter-list{display:grid;gap:8px}.chapter-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}.chapter-num{width:35px;height:38px;display:grid;place-items:center;border-radius:10px;background:#392c20;color:var(--gold);font:12px system-ui;flex-shrink:0}.chapter-meta{flex:1;min-width:0}.chapter-meta b{display:block;font-size:15px;font-weight:600}.chapter-meta small{font-size:10px;color:var(--muted)}.heart{color:var(--orange);font-size:17px}
+.screen{display:none}.screen.active{display:block}
+.reader-head{display:flex;align-items:center;justify-content:space-between;direction:ltr;margin:3px 0 16px}.reader-head button{border:0;background:transparent;color:var(--muted);font:12px system-ui}.reader-title{text-align:center;color:var(--gold);font-size:26px;margin:10px 0 20px}.reading-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px 17px 22px}.reading-label{text-align:center;font:10px system-ui;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px}.reader-body{font-size:var(--reading);line-height:2.15;white-space:pre-wrap;text-align:justify;overflow-wrap:anywhere;color:#f0e5d5}.reader-tools{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:7px}.reader-tools button{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:8px 12px;font:12px system-ui}.reader-tools .saved{color:var(--orange)}.reader-nav{display:flex;gap:9px;margin-top:14px}.reader-nav button{flex:1;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:13px}.reader-nav .next{background:var(--orange);border-color:var(--orange)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#1b1612f5;backdrop-filter:blur(18px);border-top:1px solid #ffffff12;display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));direction:ltr}.nav-item{border:0;background:transparent;color:#a99a87;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px;font:10px system-ui}.nav-item span{font-size:19px}.nav-item.active{color:var(--orange)}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+#toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#f1dfc5;color:#2b2118;padding:10px 16px;border-radius:24px;display:none;z-index:20;font:12px system-ui}
+@media(min-width:600px){main{padding-top:24px}.hero{min-height:265px;padding:30px}.hero h1{font-size:42px}.chapter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style></head>
-<body data-theme="light">
-<header><div class="brand">H.A.R. TECHNOLOGIES<small>KHAK-E-ISHQ PREMIUM</small></div><div><button id="themeBtn" aria-label="Theme">☾</button></div></header>
+<body>
+<header><div class="brand">H.A.R. TECHNOLOGIES<small>KHAK-E-ISHQ PREMIUM</small></div><div class="header-actions"><button class="icon-btn" id="themeBtn">☼</button><button class="icon-btn" id="searchBtn">⌕</button></div></header>
 <main>
-<section class="hero" id="hero"><div class="mark">A NOVEL BY TURAB</div><h1>خاکِ عشق</h1><p>ایک انسان، ایک محبت اور خود شناسی کا سفر</p><div class="author">تحریر: تُراب</div></section>
-<div id="home">
-<div class="actions"><button class="primary" id="continueBtn">جاری رکھیں ←</button><button id="bookmarksBtn">محفوظ ابواب ♡</button><button id="fontDown">A−</button><button id="fontUp">A+</button></div>
-<input id="search" class="search" placeholder="باب یا متن تلاش کریں…" />
-<div class="section-title" id="listTitle">تمام ابواب — 60</div>
-<div class="progress"><span id="progressBar"></span></div>
-<div class="chapter-list" id="chapterList"></div>
-</div>
-<section class="reader" id="reader">
-<div class="reader-controls"><button id="backBtn">← فہرست</button><button id="bookmarkBtn">♡ محفوظ کریں</button><button id="smaller">A−</button><button id="larger">A+</button></div>
-<h2 id="chapterTitle"></h2><div class="reader-body" id="chapterBody"></div>
-<div class="reader-footer"><button id="prevBtn">پچھلا باب</button><button id="nextBtn" class="primary">اگلا باب</button></div>
+<div class="top-tabs"><button class="active" id="tabNovel">Novel</button><button id="tabLibrary">My Library</button></div>
+<section class="screen active" id="homeScreen">
+<div class="hero"><div class="hero-content"><div class="eyebrow">FEATURED NOVEL</div><h1>خاکِ عشق</h1><p>ایک انسان، ایک محبت اور خود شناسی کا سفر</p><div class="author">تحریر: تُراب</div><button class="primary" id="startBtn">پڑھنا شروع کریں　›</button></div></div>
+<div class="section-head"><h2>Continue Reading</h2><button id="allChaptersBtn">All Chapters　›</button></div>
+<div class="resume"><div class="book-mark">❧</div><div class="resume-info"><b id="resumeTitle">خاکِ عشق</b><small id="resumeSub">اپنی مطالعہ جاری رکھیں</small></div><button id="resumeBtn">›</button></div>
+<div class="section-head"><h2>Chapters</h2><button id="chapterCount">60 Chapters</button></div>
+<div class="chapter-grid" id="featuredChapters"></div>
 </section>
-<footer>© H.A.R. Technologies · KHAK-E-ISHQ PREMIUM<br>تمام ابواب آف لائن دستیاب ہیں</footer>
-</main><div id="toast"></div>
+<section class="screen" id="chaptersScreen">
+<div class="section-head"><h2>All Chapters</h2><button id="countLabel">60 Chapters</button></div>
+<input class="search" id="searchInput" placeholder="باب تلاش کریں…" />
+<div class="chapter-list" id="allChapters"></div>
+</section>
+<section class="screen" id="libraryScreen">
+<div class="section-head"><h2>My Library</h2><button id="savedCount">Saved</button></div>
+<div class="chapter-list" id="savedChapters"></div>
+</section>
+<section class="screen" id="readerScreen">
+<div class="reader-head"><button id="readerBack">‹ Back</button><span id="readerTopTitle">KHAK-E-ISHQ</span><button id="readerSave" class="heart">♥</button></div>
+<div class="reader-title" id="readerTitle"></div>
+<div class="reading-panel"><div class="reading-label">READING NOW</div><div class="reader-body" id="readerBody"></div></div>
+<div class="reader-tools"><button id="fontMinus">A−</button><button id="fontPlus">A+</button><button id="bookmarkToggle">♡ Bookmark</button><button id="shareProgress">Progress</button></div>
+<div class="reader-nav"><button id="previousBtn">پچھلا باب</button><button class="next" id="nextBtn">اگلا باب　›</button></div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-screen="homeScreen"><span>⌂</span>Home</button><button class="nav-item" data-screen="chaptersScreen"><span>▤</span>Chapters</button><button class="nav-item" data-screen="readerScreen"><span>◧</span>Reading</button><button class="nav-item" data-screen="libraryScreen"><span>♡</span>Library</button></nav>
+<div id="toast"></div>
 <script>
-let novel, current=0, bookmarks=new Set(JSON.parse(localStorage.getItem('khe_bookmarks')||'[]')), last=Number(localStorage.getItem('khe_last')||0), font=Number(localStorage.getItem('khe_font')||27), onlyBookmarks=false;
+let novel,current=0,last=Number(localStorage.getItem('khe_last')||0),font=Number(localStorage.getItem('khe_font')||24),saved=new Set(JSON.parse(localStorage.getItem('khe_bookmarks')||'[]'));
 const $=id=>document.getElementById(id);
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1600)}
-function save(){localStorage.setItem('khe_bookmarks',JSON.stringify([...bookmarks]));localStorage.setItem('khe_last',String(current));localStorage.setItem('khe_font',String(font))}
-function showList(){ $('home').style.display='block';$('reader').style.display='none';$('hero').style.display='block'; renderList(); window.scrollTo(0,0)}
-function renderList(){
- const q=$('search').value.trim().toLowerCase(), list=novel.chapters.filter(c=>(!onlyBookmarks||bookmarks.has(c.number))&&(!q||(c.title+' '+c.paragraphs.join(' ')).toLowerCase().includes(q)));
- $('listTitle').textContent=onlyBookmarks?'محفوظ ابواب':`تمام ابواب — ${novel.chapters.length}`;
- $('chapterList').innerHTML='';
- list.forEach(c=>{let b=document.createElement('button');b.className='chapter';b.innerHTML=`<b>${c.number}. ${c.title}</b><small>${bookmarks.has(c.number)?'♥':'♡'}</small>`;b.onclick=()=>openChapter(c.number-1);$('chapterList').appendChild(b)});
- let pct=((last+1)/novel.chapters.length)*100;$('progressBar').style.width=pct+'%';
-}
-function openChapter(i){current=i;last=i;save();let c=novel.chapters[i];$('home').style.display='none';$('hero').style.display='none';$('reader').style.display='block';$('chapterTitle').textContent=`باب ${c.number}: ${c.title}`;$('chapterBody').textContent=c.paragraphs.join('\n\n');$('chapterBody').style.fontSize=font+'px';$('bookmarkBtn').textContent=bookmarks.has(c.number)?'♥ محفوظ':'♡ محفوظ کریں';$('prevBtn').disabled=i===0;$('nextBtn').disabled=i===novel.chapters.length-1;window.scrollTo(0,0)}
-function toggleBookmark(){let n=current+1;if(bookmarks.has(n))bookmarks.delete(n);else bookmarks.add(n);save();$('bookmarkBtn').textContent=bookmarks.has(n)?'♥ محفوظ':'♡ محفوظ کریں';toast(bookmarks.has(n)?'باب محفوظ ہوگیا':'محفوظ فہرست سے ہٹا دیا')}
-function changeFont(d){font=Math.max(18,Math.min(42,font+d));$('chapterBody').style.fontSize=font+'px';save()}
-$('themeBtn').onclick=()=>{let dark=document.body.dataset.theme!=='dark';document.body.dataset.theme=dark?'dark':'light';$('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('khe_theme',dark?'dark':'light')};
-$('search').oninput=()=>{onlyBookmarks=false;renderList()};$('bookmarksBtn').onclick=()=>{onlyBookmarks=!onlyBookmarks;renderList()};
-$('continueBtn').onclick=()=>openChapter(last);$('backBtn').onclick=showList;$('bookmarkBtn').onclick=toggleBookmark;
-$('fontUp').onclick=()=>changeFont(2);$('fontDown').onclick=()=>changeFont(-2);$('larger').onclick=()=>changeFont(2);$('smaller').onclick=()=>changeFont(-2);
-$('prevBtn').onclick=()=>openChapter(current-1);$('nextBtn').onclick=()=>openChapter(current+1);
-fetch('novel.json').then(r=>r.json()).then(data=>{novel=data;let t=localStorage.getItem('khe_theme')||'light';document.body.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☀':'☾';renderList()}).catch(()=>toast('ناول لوڈ نہیں ہو سکا'));
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1500)}
+function persist(){localStorage.setItem('khe_last',last);localStorage.setItem('khe_font',font);localStorage.setItem('khe_bookmarks',JSON.stringify([...saved]))}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='chaptersScreen')renderAll();if(id==='libraryScreen')renderSaved();window.scrollTo(0,0)}
+function chapterCard(c){let b=document.createElement('button');b.className='chapter-card';b.innerHTML='<span class="num">CHAPTER '+String(c.number).padStart(2,'0')+'</span><b>'+c.title+'</b><small>'+(saved.has(c.number)?'♥ SAVED':'OPEN CHAPTER　›')+'</small>';b.onclick=()=>openChapter(c.number-1);return b}
+function chapterRow(c){let b=document.createElement('button');b.className='chapter-row';b.innerHTML='<span class="chapter-num">'+c.number+'</span><span class="chapter-meta"><b>'+c.title+'</b><small>'+(last===c.number-1?'CURRENTLY READING':'خاکِ عشق')+'</small></span><span class="heart">'+(saved.has(c.number)?'♥':'›')+'</span>';b.onclick=()=>openChapter(c.number-1);return b}
+function renderHome(){ $('featuredChapters').innerHTML='';novel.chapters.slice(0,6).forEach(c=>$('featuredChapters').appendChild(chapterCard(c)));$('chapterCount').textContent=novel.chapters.length+' Chapters';$('countLabel').textContent=novel.chapters.length+' Chapters';$('resumeTitle').textContent=novel.chapters[last]?.title||'خاکِ عشق';$('resumeSub').textContent='باب '+(last+1)+' · اپنی مطالعہ جاری رکھیں'}
+function renderAll(){let q=$('searchInput').value.trim().toLowerCase();$('allChapters').innerHTML='';novel.chapters.filter(c=>(c.title+' '+c.paragraphs.join(' ')).toLowerCase().includes(q)).forEach(c=>$('allChapters').appendChild(chapterRow(c)))}
+function renderSaved(){$('savedChapters').innerHTML='';let list=novel.chapters.filter(c=>saved.has(c.number));$('savedCount').textContent=list.length+' Saved';if(!list.length){$('savedChapters').innerHTML='<div class="empty">ابھی کوئی باب محفوظ نہیں کیا گیا۔</div>';return}list.forEach(c=>$('savedChapters').appendChild(chapterRow(c)))}
+function openChapter(i){current=Math.max(0,Math.min(i,novel.chapters.length-1));last=current;persist();let c=novel.chapters[current];$('readerTitle').textContent='باب '+c.number+': '+c.title;$('readerTopTitle').textContent='Chapter '+c.number;$('readerBody').textContent=c.paragraphs.join('\n\n');$('readerBody').style.fontSize=font+'px';$('bookmarkToggle').textContent=saved.has(c.number)?'♥ Saved':'♡ Bookmark';$('previousBtn').disabled=current===0;$('nextBtn').disabled=current===novel.chapters.length-1;renderHome();showScreen('readerScreen')}
+function toggleSave(){let n=current+1;saved.has(n)?saved.delete(n):saved.add(n);persist();$('bookmarkToggle').textContent=saved.has(n)?'♥ Saved':'♡ Bookmark';toast(saved.has(n)?'باب محفوظ ہوگیا':'Bookmark removed')}
+$('startBtn').onclick=()=>openChapter(0);$('resumeBtn').onclick=()=>openChapter(last);$('allChaptersBtn').onclick=()=>showScreen('chaptersScreen');$('readerBack').onclick=()=>showScreen('chaptersScreen');$('readerSave').onclick=toggleSave;$('bookmarkToggle').onclick=toggleSave;$('previousBtn').onclick=()=>openChapter(current-1);$('nextBtn').onclick=()=>openChapter(current+1);
+$('fontMinus').onclick=()=>{font=Math.max(17,font-2);$('readerBody').style.fontSize=font+'px';persist()};$('fontPlus').onclick=()=>{font=Math.min(40,font+2);$('readerBody').style.fontSize=font+'px';persist()};
+$('searchInput').oninput=renderAll;$('searchBtn').onclick=()=>{showScreen('chaptersScreen');$('searchInput').focus()};$('tabNovel').onclick=()=>{ $('tabNovel').classList.add('active');$('tabLibrary').classList.remove('active');showScreen('homeScreen')};$('tabLibrary').onclick=()=>{ $('tabLibrary').classList.add('active');$('tabNovel').classList.remove('active');showScreen('libraryScreen')};
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
+$('themeBtn').onclick=()=>toast('Premium dark theme active');
+fetch('novel.json').then(r=>{if(!r.ok)throw Error('missing');return r.json()}).then(d=>{novel=d;renderHome();renderAll()}).catch(()=>{$('featuredChapters').innerHTML='<div class="empty">Novel content file is missing from this build.</div>';toast('novel.json required')});
 </script></body></html>
