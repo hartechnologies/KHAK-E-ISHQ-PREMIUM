@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171513"><title>خاکِ عشق — KHAK-E-ISHQ PREMIUM</title>
+<style>
+:root{--bg:#f7f1e6;--panel:#fffaf1;--ink:#29231d;--muted:#827565;--gold:#a87928;--line:#e6dac7;--reader:27px}
+[data-theme="dark"]{--bg:#151412;--panel:#211f1b;--ink:#f0e7d8;--muted:#b5a994;--gold:#d8ad59;--line:#39342c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;transition:.2s}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font:700 14px system-ui;color:var(--gold);direction:ltr;text-align:left}.brand small{display:block;color:var(--muted);font-weight:500}
+button,input{font:inherit}button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer}
+main{max-width:780px;margin:auto;padding:18px 15px 100px}.hero{background:linear-gradient(145deg,#27211a,#49371e);color:#f7e8c8;border:1px solid #82612e;border-radius:22px;padding:28px 20px;text-align:center;margin:12px 0 18px;box-shadow:0 12px 35px #0002}
+.hero .mark{font:700 12px system-ui;letter-spacing:2px;color:#d9b86e;direction:ltr}.hero h1{font-size:42px;margin:14px 0 8px}.hero p{color:#e4d3b1;margin:0 0 15px}.hero .author{font-size:14px;color:#d9b86e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions button.primary{background:var(--gold);color:#fff;border-color:var(--gold)}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;margin:10px 0 14px;outline:none}
+.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 18px}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.section-title{font:700 13px system-ui;color:var(--muted);margin:18px 3px 10px;letter-spacing:.4px}
+.chapter-list{display:grid;gap:8px}.chapter{display:flex;align-items:center;justify-content:space-between;text-align:right;width:100%;padding:14px 15px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.chapter b{font-size:17px;font-weight:600}.chapter small{color:var(--muted);font:12px system-ui;direction:ltr}
+.reader{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:14px}.reader h2{text-align:center;color:var(--gold);font-size:25px;margin:5px 0 20px}.reader-body{font-size:var(--reader);line-height:2.05;white-space:pre-wrap;text-align:justify;overflow-wrap:anywhere}.reader-controls{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}.reader-controls button{min-width:42px}.reader-footer{display:flex;justify-content:space-between;gap:8px;margin-top:22px}.reader-footer button{flex:1}
+footer{text-align:center;color:var(--muted);font:11px system-ui;margin:26px 0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29231d;color:#fff;padding:10px 15px;border-radius:12px;display:none;font:13px system-ui;z-index:10}
+@media(min-width:650px){main{padding-top:26px}.hero{padding:38px}.reader{padding:30px}}
+</style></head>
+<body data-theme="light">
+<header><div class="brand">H.A.R. TECHNOLOGIES<small>KHAK-E-ISHQ PREMIUM</small></div><div><button id="themeBtn" aria-label="Theme">☾</button></div></header>
+<main>
+<section class="hero" id="hero"><div class="mark">A NOVEL BY TURAB</div><h1>خاکِ عشق</h1><p>ایک انسان، ایک محبت اور خود شناسی کا سفر</p><div class="author">تحریر: تُراب</div></section>
+<div id="home">
+<div class="actions"><button class="primary" id="continueBtn">جاری رکھیں ←</button><button id="bookmarksBtn">محفوظ ابواب ♡</button><button id="fontDown">A−</button><button id="fontUp">A+</button></div>
+<input id="search" class="search" placeholder="باب یا متن تلاش کریں…" />
+<div class="section-title" id="listTitle">تمام ابواب — 60</div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="chapter-list" id="chapterList"></div>
+</div>
+<section class="reader" id="reader">
+<div class="reader-controls"><button id="backBtn">← فہرست</button><button id="bookmarkBtn">♡ محفوظ کریں</button><button id="smaller">A−</button><button id="larger">A+</button></div>
+<h2 id="chapterTitle"></h2><div class="reader-body" id="chapterBody"></div>
+<div class="reader-footer"><button id="prevBtn">پچھلا باب</button><button id="nextBtn" class="primary">اگلا باب</button></div>
+</section>
+<footer>© H.A.R. Technologies · KHAK-E-ISHQ PREMIUM<br>تمام ابواب آف لائن دستیاب ہیں</footer>
+</main><div id="toast"></div>
+<script>
+let novel, current=0, bookmarks=new Set(JSON.parse(localStorage.getItem('khe_bookmarks')||'[]')), last=Number(localStorage.getItem('khe_last')||0), font=Number(localStorage.getItem('khe_font')||27), onlyBookmarks=false;
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1600)}
+function save(){localStorage.setItem('khe_bookmarks',JSON.stringify([...bookmarks]));localStorage.setItem('khe_last',String(current));localStorage.setItem('khe_font',String(font))}
+function showList(){ $('home').style.display='block';$('reader').style.display='none';$('hero').style.display='block'; renderList(); window.scrollTo(0,0)}
+function renderList(){
+ const q=$('search').value.trim().toLowerCase(), list=novel.chapters.filter(c=>(!onlyBookmarks||bookmarks.has(c.number))&&(!q||(c.title+' '+c.paragraphs.join(' ')).toLowerCase().includes(q)));
+ $('listTitle').textContent=onlyBookmarks?'محفوظ ابواب':`تمام ابواب — ${novel.chapters.length}`;
+ $('chapterList').innerHTML='';
+ list.forEach(c=>{let b=document.createElement('button');b.className='chapter';b.innerHTML=`<b>${c.number}. ${c.title}</b><small>${bookmarks.has(c.number)?'♥':'♡'}</small>`;b.onclick=()=>openChapter(c.number-1);$('chapterList').appendChild(b)});
+ let pct=((last+1)/novel.chapters.length)*100;$('progressBar').style.width=pct+'%';
+}
+function openChapter(i){current=i;last=i;save();let c=novel.chapters[i];$('home').style.display='none';$('hero').style.display='none';$('reader').style.display='block';$('chapterTitle').textContent=`باب ${c.number}: ${c.title}`;$('chapterBody').textContent=c.paragraphs.join('\n\n');$('chapterBody').style.fontSize=font+'px';$('bookmarkBtn').textContent=bookmarks.has(c.number)?'♥ محفوظ':'♡ محفوظ کریں';$('prevBtn').disabled=i===0;$('nextBtn').disabled=i===novel.chapters.length-1;window.scrollTo(0,0)}
+function toggleBookmark(){let n=current+1;if(bookmarks.has(n))bookmarks.delete(n);else bookmarks.add(n);save();$('bookmarkBtn').textContent=bookmarks.has(n)?'♥ محفوظ':'♡ محفوظ کریں';toast(bookmarks.has(n)?'باب محفوظ ہوگیا':'محفوظ فہرست سے ہٹا دیا')}
+function changeFont(d){font=Math.max(18,Math.min(42,font+d));$('chapterBody').style.fontSize=font+'px';save()}
+$('themeBtn').onclick=()=>{let dark=document.body.dataset.theme!=='dark';document.body.dataset.theme=dark?'dark':'light';$('themeBtn').textContent=dark?'☀':'☾';localStorage.setItem('khe_theme',dark?'dark':'light')};
+$('search').oninput=()=>{onlyBookmarks=false;renderList()};$('bookmarksBtn').onclick=()=>{onlyBookmarks=!onlyBookmarks;renderList()};
+$('continueBtn').onclick=()=>openChapter(last);$('backBtn').onclick=showList;$('bookmarkBtn').onclick=toggleBookmark;
+$('fontUp').onclick=()=>changeFont(2);$('fontDown').onclick=()=>changeFont(-2);$('larger').onclick=()=>changeFont(2);$('smaller').onclick=()=>changeFont(-2);
+$('prevBtn').onclick=()=>openChapter(current-1);$('nextBtn').onclick=()=>openChapter(current+1);
+fetch('novel.json').then(r=>r.json()).then(data=>{novel=data;let t=localStorage.getItem('khe_theme')||'light';document.body.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'☀':'☾';renderList()}).catch(()=>toast('ناول لوڈ نہیں ہو سکا'));
+</script></body></html>
