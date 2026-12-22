@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#17130f"><title>خاکِ عشق | H.A.R. Technologies</title>
 <style>
 :root{--bg:#17130f;--surface:#211b16;--surface2:#2b231c;--line:#413329;--text:#f4eadb;--muted:#b7a58f;--gold:#d7a65b;--orange:#e77c45;--reading:24px}
+body.light{--bg:#f3eadc;--surface:#fff8ed;--surface2:#eee1cf;--line:#ddcbb4;--text:#30251b;--muted:#766858;--gold:#9b6c2c;--orange:#d96b3d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;min-height:100vh}
 button,input{font:inherit}button{color:inherit;cursor:pointer}header{height:62px;position:sticky;top:0;z-index:8;background:#17130ff2;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff0c;direction:ltr}
 .brand{font:700 12px system-ui;letter-spacing:1.6px;color:var(--gold)}.brand small{display:block;font-size:9px;color:#9e8d79;letter-spacing:1px;margin-top:3px}
@@ -72,6 +73,7 @@ $('startBtn').onclick=()=>openChapter(0);$('resumeBtn').onclick=()=>openChapter(
 $('fontMinus').onclick=()=>{font=Math.max(17,font-2);$('readerBody').style.fontSize=font+'px';persist()};$('fontPlus').onclick=()=>{font=Math.min(40,font+2);$('readerBody').style.fontSize=font+'px';persist()};
 $('searchInput').oninput=renderAll;$('searchBtn').onclick=()=>{showScreen('chaptersScreen');$('searchInput').focus()};$('tabNovel').onclick=()=>{ $('tabNovel').classList.add('active');$('tabLibrary').classList.remove('active');showScreen('homeScreen')};$('tabLibrary').onclick=()=>{ $('tabLibrary').classList.add('active');$('tabNovel').classList.remove('active');showScreen('libraryScreen')};
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
-$('themeBtn').onclick=()=>toast('Premium dark theme active');
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');let light=document.body.classList.contains('light');$('themeBtn').textContent=light?'☾':'☼';localStorage.setItem('khe_theme',light?'light':'dark')};
+if(localStorage.getItem('khe_theme')==='light'){document.body.classList.add('light');$('themeBtn').textContent='☾'}
 fetch('novel.json').then(r=>{if(!r.ok)throw Error('missing');return r.json()}).then(d=>{novel=d;renderHome();renderAll()}).catch(()=>{$('featuredChapters').innerHTML='<div class="empty">Novel content file is missing from this build.</div>';toast('novel.json required')});
 </script></body></html>
