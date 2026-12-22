@@ -19,3 +19,11 @@ Application ID: `com.hartech.khaqeishq`
 Version: `1.0 (1)`
 
 Note: The current execution environment does not include the Android SDK or Gradle, so a compiled APK could not be produced here. This is the complete Android Studio source project, not a compiled APK.
+
+
+## Novel content upload (required)
+The app reads the 60 original chapters from `app/src/main/assets/novel.json`.
+If that file is not present in the repository, upload the supplied `novel.json` to that exact path before running the build workflow.
+
+## GitHub Actions
+Open the **Actions** tab and run **Build Android APK** (or push a source change). On success, download the `KHAK-E-ISHQ-PREMIUM-debug-apk` artifact from the workflow run.
